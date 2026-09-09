@@ -23,8 +23,8 @@ export default function About() {
             <em>Connection keeps me here.</em>
           </h1>
           <p>
-            I’m Shivangi, an engineer turned professional astrologer and tarot
-            reader.
+            I’m Shivangi Rai, an engineer turned astrologer and tarot reader,
+            bringing a fresh perspective to Indian tarot and Vedic astrology.
           </p>
           <p>
             My journey started with curiosity and scepticism. Through study and

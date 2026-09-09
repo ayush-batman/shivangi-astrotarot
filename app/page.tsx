@@ -100,17 +100,15 @@ export default function Home() {
             TAROT
           </p>
           <h1>
-            Your questions.
+            Meet
             <br />
-            Your next
-            <br />
-            <span>chapter.</span>
+            Shivangi <span>Rai.</span>
           </h1>
           <p className="hero-intro">
-            Personal guidance with <strong>Shivangi Rai.</strong>
+            <strong>A fresh voice in Indian tarot and Vedic astrology.</strong>
             <br />
-            For matters of the heart, crossroads in your career, and the moments
-            you want to understand yourself better.
+            Bringing intuitive insight and ancient wisdom to your questions
+            about love, career and the path ahead.
           </p>
           <Link className="button" href="/contact">
             Find your clarity <Arrow />
