@@ -1,4 +1,76 @@
-import {whatsapp} from '@/lib/content';
-import {Arrow} from '../components/site';
-export const metadata={title:'The collection'};
-export default function Shop(){return <><section className="wrap page-heading"><p className="eyebrow">THE COLLECTION · IN THE MAKING</p><h1>Small rituals.<br/><em>Thoughtful beginnings.</em></h1><p>Shivangi is exploring a personal tarot deck and curated hampers. These collections are not available to purchase yet.</p></section><section className="wrap collection-grid"><article className="collection-item"><div className="collection-art"><div className="decor-card"><span>✧</span><span className="card-sun">☼</span><small>THE ART OF INTENTION</small></div></div><p className="eyebrow">PLANNED COLLECTION</p><h2>Tarot decks</h2><p>A future collection from Shivangi’s practice. Design, pricing and launch details will be shared when ready.</p><a className="text-link" href={whatsapp("Hi Shivangi, I'd like to know more about your planned tarot deck and when it may be available.")}>Ask about the tarot deck <Arrow/></a></article><article className="collection-item"><div className="collection-art hamper-art"><div className="gift-box"><span>✦</span></div></div><p className="eyebrow">PLANNED COLLECTION</p><h2>Curated hampers</h2><p>Thoughtful gifting is being explored. Contact Shivangi about the collection and future availability.</p><a className="text-link" href={whatsapp("Hi Shivangi, I'd like to enquire about your planned hampers. Please share any available details.")}>Ask about hampers <Arrow/></a></article></section><div className="wrap collection-footnote">Illustrations represent the collection concept. Final products may differ.</div></>}
+import Link from "next/link";
+import Image from "next/image";
+import { products, formatMoney } from "@/lib/shop/catalog";
+import { ProductArt } from "../components/product-art";
+import { AddToBag } from "../components/bag";
+export const metadata = { title: "The shop" };
+export default function Shop() {
+  return (
+    <>
+      <section className="page-heading wrap">
+        <p className="eyebrow">THE SHIVANGI RAI COLLECTION</p>
+        <h1>
+          Meaningful things.
+          <br />
+          <em>Personal rituals.</em>
+        </h1>
+        <p>
+          Tarot decks and thoughtful gifts, from Shivangi’s world to yours.
+          Explore the collection taking shape.
+        </p>
+      </section>
+      <div className="shop-status wrap">
+        <span>THE COLLECTION IS IN THE MAKING</span>
+        <p>
+          Browse the concepts and preview your bag. Prices, final designs and
+          delivery details will be announced before orders open.
+        </p>
+      </div>
+      <section className="section wrap shop-products">
+        {products.map((p) => (
+          <article key={p.id}>
+            <Link href={`/shop/${p.id}`}>
+              <ProductArt type={p.art} />
+            </Link>
+            <p className="eyebrow">{p.category}</p>
+            <Link href={`/shop/${p.id}`}>
+              <h2>{p.name}</h2>
+            </Link>
+            <p>{p.description}</p>
+            <div className="product-price">
+              {p.pricePaise === null
+                ? "Price to be announced"
+                : formatMoney(p.pricePaise)}
+            </div>
+            <AddToBag id={p.id} available={p.available} />
+          </article>
+        ))}
+      </section>
+      <section className="shop-story wrap">
+        <div className="shop-story-photo">
+          <Image
+            src="/shivangi-gifting.webp"
+            alt="Shivangi sharing a gift hamper during an event"
+            fill
+            sizes="(max-width:760px) 90vw, 45vw"
+          />
+        </div>
+        <div>
+          <p className="eyebrow">THOUGHTFUL, BY NATURE</p>
+          <h2>
+            A gift can begin
+            <br />
+            <em>a conversation.</em>
+          </h2>
+          <p>
+            The intention behind the collection is personal: to bring the warmth
+            of Shivangi’s practice into something you can hold, keep or share.
+          </p>
+          <Link href="/contact" className="text-link">
+            Talk to Shivangi about the collection ↗
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,5 +1,8 @@
 import type { SVGProps } from "react";
-type IconProps = SVGProps<SVGSVGElement> & {size?: number | string; color?: string};
+type IconProps = SVGProps<SVGSVGElement> & {
+  size?: number | string;
+  color?: string;
+};
 
 export const WhatsApp = ({
   size = 14,

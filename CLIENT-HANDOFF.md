@@ -1,30 +1,39 @@
-# Shivangi Rai revamp
+# Shivangi Rai website — review draft
 
-## Ready in the preview
+## Design
 
-- White and gold design with deep-red accents.
-- Shivangi’s current portrait at the top, including on phones.
-- Updated home, about, services and contact pages.
-- Consultation enquiries go to the live site’s WhatsApp number, +91 9560679040.
-- Blog index with three draft articles and individual article pages.
-- Planned tarot-deck and hamper collections with enquiry links.
-- Certification rendering is prepared in `lib/content.ts`; it remains hidden until genuine certificate details and images are provided.
-- OpenSourceUI’s WhatsApp icon is reused with its MIT notice in `OPENSOURCEUI-LICENSE`.
+White, warm gold and deep red; a prominent real studio portrait; clear astrology and tarot positioning; numbered sections; quieter motion; a personal story supported by the supplied temple, opening and gifting photos. Mobile opens with Shivangi's image. The original logo remains until the requested logo revisions are specified.
 
-## Client material still needed
+Selected photos: IMG_7028 (hero and about), IMG_2944 (temple), IMG_7023 (opening), IMG_7036 (gifting). Originals are unchanged; website copies are compressed WebP images. No generated portrait is used. No endorsements, awards or certifications have been invented. The homepage's unverified testimonial quotations have been removed.
 
-New portraits; final logo instructions; certificate images, names and issuers; approval of blog copy; confirmation of testimonials already displayed on the live website. No awards, rankings, dates, credentials or customer counts have been invented.
+## Visitor experience
 
-## How product sales should work
+- Astrology, tarot and compatibility service pages.
+- Interactive reading finder that prepares a relevant WhatsApp enquiry.
+- Consultation booking information and expandable FAQ.
+- Blog index and three draft articles awaiting client editorial approval.
+- Product collection, individual product pages, saved bag, quantity controls, removal and delivery form.
+- Explicit preview state while product prices and checkout details are missing.
+- Branded missing-page screen, privacy information and draft shop policy page.
 
-The preview currently accepts enquiries, not orders or payments. Before enabling purchases, supply the actual products, photos, prices, stock, shipping destinations and charges, dispatch expectations, cancellation/return terms, and payment-account setup.
+## Shop implementation
 
-The intended purchase flow is: product → quantity → contact and delivery address → shipping total → payment → confirmed order. A server must calculate the amount from the stored product price. A verified payment notification should mark the order paid, record it in an order list, and trigger a receipt. Dispatch should add a tracking link; enquiries and exceptions can continue on WhatsApp.
+Razorpay order creation and signature checking, captured-payment confirmation, a signed payment webhook, PostgreSQL order records, private owner access at `/admin/orders`, and saved delivery-stage/tracking updates are implemented in code. The account and database are not connected. No live or provider-sandbox payment has been performed. See `SHOP-SETUP.md` for configuration, testing requirements and remaining commerce work, including fulfilment/inventory decisions, refunds and notifications.
 
-For a small launch, keep the current enquiry approach until these details are ready. For regular orders, connect a managed commerce system to handle stock, payments and fulfilment. Do not turn the archived consultation-payment handlers back on as a product checkout: they did not record fulfilled orders and accepted a client-supplied amount. They now report that checkout is unavailable.
+## Needed before launch
 
-## Review status
+1. Confirm first products, prices, product photos, contents and availability.
+2. Confirm shipping coverage, charges, dispatch timing, tax treatment and shop terms.
+3. Connect approved merchant test credentials, a database and private owner access; complete end-to-end payment and order testing before live activation.
+4. Supply certificates and the specific logo changes. Approve website and journal copy.
+5. Review and approve the final site. Enable search indexing at launch; this draft remains noindex.
 
-Build, TypeScript and lint pass. Twelve local route checks pass, including the old booking redirect and a genuine 404. Checked desktop homepage, consultation navigation, phone layout and mobile menu closure in the browser. WhatsApp destinations were inspected without sending messages. No full purchase flow exists yet. No before/after speed benchmark was run; pages are pre-rendered, images use responsive sizing and nonessential movement is reduced.
+## Verification
 
-This is a preview deployment. The live domain has not been promoted. Search indexing is disabled for this review version and needs to be enabled when the approved version is promoted. The source repository was an older snapshot than the live website, so key live content, assets and the current contact number were carried over during the rebuild.
+Production build, TypeScript and lint pass. Eight payment-logic tests pass: server-owned prices, invalid carts, unpriced products, delivery validation, checkout/webhook signatures and captured-payment matching. Browser checks at desktop and 390px mobile cover the homepage, navigation, reading selection, shop, bag persistence after reload, quantity changes and removal. No horizontal overflow or broken images were observed in checked views. Checkout correctly remains unavailable; cross-origin requests and unauthorised order-management requests are rejected. Dependency audit reports no known vulnerabilities after package updates.
+
+## Preview
+
+Local URL: http://127.0.0.1:3048
+
+No production deployment or live-domain change was made. Source is on the local `codex/client-revamp` branch.
